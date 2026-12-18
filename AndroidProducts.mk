@@ -19,4 +19,4 @@ PRODUCT_MAKEFILES := \
 
 COMMON_LUNCH_CHOICES := \
      twrp_a70q-eng \
-     twrp_a70q-ap2a-eng
+

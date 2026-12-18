@@ -1,5 +1,5 @@
 # Device release name
-ro.display.series=Samsung Galaxy A71
+ro.display.series=Samsung Galaxy A70
 
 # product/board stuff
 ro.product.board=sm6150
@@ -8,9 +8,6 @@ ro.board.platform=sm6150
 # USB and MTP stuff
 persist.sys.usb.config=mtp
 sys.usb.controller=a600000.dwc3
-
-# Dynamic partition
-ro.boot.dynamic_partitions=true
 
 # Encryption
 ro.hardware.gatekeeper=mdfpp

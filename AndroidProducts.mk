@@ -15,4 +15,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-     $(LOCAL_DIR)/twrp_a71.mk
+     $(LOCAL_DIR)/twrp_a70q.mk
+
+COMMON_LUNCH_CHOICES := \
+     twrp_a70q-eng \
+     twrp_a70q-ap2a-eng

@@ -15,8 +15,8 @@
 
 mkdir -p "/tmp/vendor";
 mkdir -p "/tmp/system";
-mount -w "/dev/block/mapper/vendor" "/tmp/vendor";
-mount -w "/dev/block/mapper/system" "/tmp/system";
+mount -w "/dev/block/bootdevice/by-name/vendor" "/tmp/vendor";
+mount -w "/dev/block/bootdevice/by-name/system" "/tmp/system";
 
 # Android 12+
 if [ -f "/tmp/vendor/recovery-from-boot.p" ]; then
@@ -26,8 +26,8 @@ if [ -f "/tmp/vendor/recovery-from-boot.p" ]; then
   rm "/tmp/vendor/recovery-from-boot.p";
 elif [ -f "/tmp/system/system/recovery-from-boot.p" ]; then
   # Android 11
-  rm "/tmp/system/system/recovery-from-boot.p" ];
-  rm "/tmp/system/system/bin/install-recovery.sh" ];
+  rm "/tmp/system/system/recovery-from-boot.p";
+  rm "/tmp/system/system/bin/install-recovery.sh";
 fi;
 
 umount "/tmp/vendor";

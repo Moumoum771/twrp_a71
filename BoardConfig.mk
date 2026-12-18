@@ -14,7 +14,7 @@
 # limitations under the License.
 #
 
-DEVICE_PATH := device/samsung/a71
+DEVICE_PATH := device/samsung/a70q
 
 ALLOW_MISSING_DEPENDENCIES := true
 
@@ -54,17 +54,17 @@ ENABLE_SCHEDBOOST := true
 TARGET_USES_UEFI := true
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := a71
+TARGET_OTA_ASSERT_DEVICE := a70q
 
 # SEpolicy
 BOARD_RECOVERY_SEPOLICY_DIRS += $(LOCAL_PATH)/sepolicy
 
 # Kernel: Base flags
-BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=1 androidboot.usbcontroller=a600000.dwc3 printk.devkmsg=on firmware_class.path=/vendor/firmware_mnt/image
+BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=1 androidboot.usbcontroller=a600000.dwc3 printk.devkmsg=on firmware_class.path=/vendor/firmware_mnt/image loop.max_part=7 androidboot.boot_devices=soc/1d84000.ufshc
 BOARD_BOOTIMG_HEADER_VERSION := 2
 
 # Kernel: Board (kernel...) flags
-BOARD_NAME               := SRPSL10B002
+BOARD_NAME               := SRPRL06C005
 BOARD_KERNEL_BASE        := 0x00000000
 BOARD_KERNEL_PAGESIZE    := 4096
 BOARD_RAMDISK_OFFSET     := 0x02000000
@@ -95,7 +95,7 @@ TARGET_BOOTLOADER_BOARD_NAME := sm6150
 
 # Platform: Board
 TARGET_BOARD_PLATFORM := sm6150
-TARGET_BOARD_PLATFORM_GPU := qcom-adreno618
+TARGET_BOARD_PLATFORM_GPU := qcom-adreno612
 QCOM_BOARD_PLATFORMS += $(TARGET_BOARD_PLATFORM)
 
 # Encryption: Setup it
@@ -126,9 +126,13 @@ BOARD_ROOT_EXTRA_FOLDERS := persist efs sec_efs firmware metadata
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 
 # Partition: Size
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 82726912
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 82825216
 BOARD_BOOTIMAGE_PARTITION_SIZE     := 67108864
 BOARD_DTBOIMAGE_PARTITION_SIZE     := 10485760
+BOARD_CACHEIMAGE_PARTITION_SIZE    := 419430400
+BOARD_SYSTEMIMAGE_PARTITION_SIZE   := 5767168000
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 119370772480
+BOARD_VENDORIMAGE_PARTITION_SIZE   := 1048576000
 
 # Recovery
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
@@ -137,11 +141,8 @@ RECOVERY_SDCARD_ON_DATA := true
 BOARD_FLASH_BLOCK_SIZE := 262144
 LZMA_RAMDISK_TARGETS := recovery
 
-# Partitions
-BOARD_SUPER_PARTITION_GROUPS := main
-BOARD_SUPER_PARTITION_SIZE := 8053063680
-BOARD_MAIN_SIZE := 8053063680
-BOARD_MAIN_PARTITION_LIST := system odm vendor product
+# System-as-root
+BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 
 # TWRP Configuration: Basic config
 TW_DEVICE_VERSION := Skywalker
@@ -153,19 +154,19 @@ TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_NO_REBOOT_BOOTLOADER := true
 TW_HAS_DOWNLOAD_MODE := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
-TW_INCLUDE_NTFS_3G := false
+TW_INCLUDE_NTFS_3G := true
 TW_NO_EXFAT_FUSE := true
-TW_Y_OFFSET := 110
-TW_H_OFFSET := -110
+TW_Y_OFFSET := 77
+TW_H_OFFSET := -77
 TARGET_USE_CUSTOM_LUN_FILE_PATH := "/config/usb_gadget/g1/functions/mass_storage.0/lun.%d/file"
 TW_CRYPTO_SYSTEM_VOLD_DEBUG := true
 TW_INCLUDE_RESETPROP := true
 
 # TWRP Configuration: Brightness/CPU
-TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone17/temp
+TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone16/temp
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
-TW_MAX_BRIGHTNESS := 425
-TW_DEFAULT_BRIGHTNESS := 200
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 180
 
 # TWRP Configuration: Logd
 TWRP_INCLUDE_LOGCAT := true

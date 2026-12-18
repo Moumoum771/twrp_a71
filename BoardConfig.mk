@@ -145,7 +145,7 @@ LZMA_RAMDISK_TARGETS := recovery
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 
 # TWRP Configuration: Basic config
-TW_DEVICE_VERSION := Skywalker
+TW_DEVICE_VERSION := BBHxRecovery
 TW_THEME := portrait_hdpi
 TW_EXTRA_LANGUAGES := false
 TARGET_RECOVERY_QCOM_RTC_FIX := true

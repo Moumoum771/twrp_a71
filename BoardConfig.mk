@@ -161,6 +161,7 @@ TW_H_OFFSET := -77
 TARGET_USE_CUSTOM_LUN_FILE_PATH := "/config/usb_gadget/g1/functions/mass_storage.0/lun.%d/file"
 TW_CRYPTO_SYSTEM_VOLD_DEBUG := true
 TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_FASTBOOTD := true
 
 # TWRP Configuration: Brightness/CPU
 TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone16/temp
@@ -176,4 +177,4 @@ TARGET_USES_LOGD := true
 TW_BACKUP_EXCLUSIONS := /data/fonts
 
 # Display
-TW_NO_SCREEN_BLANK := true
+TW_NO_SCREEN_BLANK := false
